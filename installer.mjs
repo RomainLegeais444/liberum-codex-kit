@@ -22,9 +22,17 @@ try {
   // 1. Dossiers et scripts
   fs.mkdirSync(dHooks, { recursive: true });
   fs.mkdirSync(path.join(dMem, 'etat'), { recursive: true });
-  const SCRIPTS = ['memoire.mjs', 'consignes.mjs', 'projet.mjs', 'securite.mjs'];
+  const SCRIPTS = ['memoire.mjs', 'consignes.mjs', 'projet.mjs', 'securite.mjs', 'verification.mjs', 'relecture.mjs'];
   for (const s of SCRIPTS) fs.copyFileSync(path.join(KIT, 'hooks', s), path.join(dHooks, s));
-  ok('4 hooks copies dans ' + slash(dHooks));
+  ok(SCRIPTS.length + ' hooks copies dans ' + slash(dHooks));
+
+  // 1 ter. Sous-agent relecteur (petit modele, sans contexte)
+  const dAgents = path.join(codex, 'agents');
+  fs.mkdirSync(dAgents, { recursive: true });
+  const fa = path.join(dAgents, 'relecteur.toml');
+  sauver(fa);
+  fs.copyFileSync(path.join(KIT, 'agents', 'relecteur.toml'), fa);
+  ok('sous-agent relecteur installe dans ' + slash(fa));
 
   // 1 bis. Skill nouveau-projet (skill du kit, donc deja audite)
   const dSkill = path.join(home, '.agents', 'skills', 'nouveau-projet');
@@ -51,7 +59,7 @@ try {
     const p = path.join(dHooks, s);
     return { type: 'command', command: `"${node}" "${p}"`, commandWindows: `"${slash(node)}" "${slash(p)}"` };
   };
-  const nous = /[\\/]\.codex[\\/]hooks[\\/](memoire|consignes|projet|securite)\.mjs/;
+  const nous = /[\\/]\.codex[\\/]hooks[\\/](memoire|consignes|projet|securite|verification|relecture)\.mjs/;
   for (const ev of Object.keys(conf.hooks)) {
     conf.hooks[ev] = (conf.hooks[ev] || [])
       .map(g => ({ ...g, hooks: (g.hooks || []).filter(x => !nous.test(String(x.command || ''))) }))
@@ -61,11 +69,16 @@ try {
   const ajout = (ev, groupe) => { (conf.hooks[ev] = conf.hooks[ev] || []).push(groupe); };
   ajout('SessionStart', { hooks: [h('memoire.mjs'), h('projet.mjs')] });
   ajout('PostModelRequest', { hooks: [h('memoire.mjs')] });
-  ajout('UserPromptSubmit', { hooks: [h('consignes.mjs')] });
+  ajout('UserPromptSubmit', { hooks: [h('consignes.mjs'), h('verification.mjs'), h('relecture.mjs')] });
   ajout('PreToolUse', { matcher: '^Bash$', hooks: [h('securite.mjs')] });
+  ajout('PreToolUse', { matcher: '^(apply_patch|Edit|Write)$', hooks: [h('verification.mjs')] });
+  ajout('PostToolUse', { matcher: '^(Bash|mcp__.*)$', hooks: [h('verification.mjs')] });
+  ajout('PostToolUse', { matcher: '^(apply_patch|Edit|Write)$', hooks: [h('relecture.mjs')] });
+  ajout('SubagentStart', { hooks: [h('relecture.mjs')] });
+  ajout('Stop', { hooks: [h('relecture.mjs')] });
   sauver(fj);
   fs.writeFileSync(fj, JSON.stringify(conf, null, 2) + '\n');
-  ok('hooks.json : 5 branchements (demarrage, reponse, message, securite)');
+  ok('hooks.json : 13 branchements (demarrage, reponse, message, securite, verification, relecture)');
 
   // 4. config.toml : dossier memoire ecrivable, Context7
   const ft = path.join(codex, 'config.toml');

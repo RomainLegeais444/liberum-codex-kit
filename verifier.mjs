@@ -9,7 +9,8 @@ import { execFileSync } from 'node:child_process';
 const home = os.homedir();
 const dHooks = path.join(home, '.codex', 'hooks');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'verif-kit-'));
-const etat = path.join(home, '.codex', 'memoire', 'etat', 'verif-kit.json');
+const dEtat = path.join(home, '.codex', 'memoire', 'etat');
+const etat = path.join(dEtat, 'verif-kit.json');
 const lignes = [];
 let echecs = 0;
 const test = (nom, fn) => {
@@ -25,9 +26,9 @@ try {
   fs.writeFileSync(path.join(tmp, 'essai.txt'), '');
 
   test('Node.js ' + process.version, () => Number(process.versions.node.split('.')[0]) >= 20);
-  test('hooks.json branche les 4 hooks', () => {
+  test('hooks.json branche les 6 hooks', () => {
     const t = fs.readFileSync(path.join(home, '.codex', 'hooks.json'), 'utf8');
-    return ['memoire', 'consignes', 'projet', 'securite'].every(s => t.includes(s + '.mjs'));
+    return ['memoire', 'consignes', 'projet', 'securite', 'verification', 'relecture'].every(s => t.includes(s + '.mjs'));
   });
   test('skill $nouveau-projet installe', () =>
     fs.existsSync(path.join(home, '.agents', 'skills', 'nouveau-projet', 'SKILL.md')));
@@ -49,9 +50,32 @@ try {
   test('securite : une commande ordinaire passe', () =>
     lancer('securite.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'ls -la' } }).trim() === '');
+  test('sous-agent relecteur installe', () =>
+    /model = "gpt-6-luna"/.test(fs.readFileSync(path.join(home, '.codex', 'agents', 'relecteur.toml'), 'utf8')));
+  const patch = f => ({ command: `*** Begin Patch\n*** Add File: ${f}\n` + Array.from({ length: 50 }, (_, i) => `+ligne ${i}`).join('\n') + '\n*** End Patch' });
+  const base = { session_id: 'verif-kit', turn_id: 't1', cwd: tmp, transcript_path: null };
+  test('verification : une ecriture sans verification est bloquee', () => {
+    lancer('verification.mjs', { ...base, hook_event_name: 'UserPromptSubmit', prompt: 'code un script' });
+    const r = lancer('verification.mjs', { ...base, hook_event_name: 'PreToolUse', tool_name: 'apply_patch', tool_input: patch('app.js') });
+    return JSON.parse(r).hookSpecificOutput.permissionDecision === 'deny';
+  });
+  test('verification : les fichiers de suivi passent toujours', () =>
+    lancer('verification.mjs', { ...base, hook_event_name: 'PreToolUse', tool_name: 'apply_patch', tool_input: patch('00-PLAN.md') }).trim() === '');
+  test('verification : apres une recherche Firecrawl, l ecriture passe', () => {
+    lancer('verification.mjs', { ...base, hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_input: { command: 'firecrawl search "node 24 lts"' } });
+    return lancer('verification.mjs', { ...base, hook_event_name: 'PreToolUse', tool_name: 'apply_patch', tool_input: patch('app.js') }).trim() === '';
+  });
+  test('relecture : 50 lignes de code declenchent le relecteur', () => {
+    lancer('relecture.mjs', { ...base, hook_event_name: 'UserPromptSubmit', prompt: 'code un script' });
+    lancer('relecture.mjs', { ...base, hook_event_name: 'PostToolUse', tool_name: 'apply_patch', tool_input: patch('app.js') });
+    const r = JSON.parse(lancer('relecture.mjs', { ...base, hook_event_name: 'Stop', stop_hook_active: false }));
+    return r.decision === 'block' && /relecteur/.test(r.reason);
+  });
+  test('relecture : une seule demande par tour', () =>
+    JSON.parse(lancer('relecture.mjs', { ...base, hook_event_name: 'Stop', stop_hook_active: false })).decision === undefined);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
-  fs.rmSync(etat, { force: true });
+  for (const f of [etat, path.join(dEtat, 'verif-verif-kit.json'), path.join(dEtat, 'relecture-verif-kit.json')]) fs.rmSync(f, { force: true });
 }
 console.log(lignes.join('\n'));
 console.log(echecs ? `\n${echecs} probleme(s) : colle ce rapport a Codex pour qu il corrige.` : '\nTout est OK.');

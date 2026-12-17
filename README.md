@@ -12,15 +12,28 @@ Il fait partie de la formation « Les bases de Codex » de Liberum Studio. Le gu
 | `hooks/consignes.mjs` | À chaque message : tes consignes permanentes, et l'alerte vers 80 % de la fenêtre de contexte. |
 | `hooks/projet.mjs` | Au démarrage : la boîte à idées à trier, le sommaire, les fichiers absents du sommaire. |
 | `hooks/securite.mjs` | Avant chaque commande : bloque l'installation d'un skill externe tant qu'il n'est pas audité et accepté. |
+| `hooks/verification.mjs` | Avant d'écrire un fichier : bloque tant que Codex n'a rien vérifié sur internet dans le tour (Firecrawl, Context7, recherche web). Fichiers de suivi jamais bloqués ; « sans vérif » dans ton message lève la règle pour ce tour. |
+| `hooks/relecture.mjs` | En fin de tour, après un codage important (40 lignes ou 3 fichiers de code) : Codex fait relire le code par le sous-agent `relecteur`, sans l'historique. « sans relecture » dans ton message la saute. |
+| `agents/relecteur.toml` | Le sous-agent relecteur : modèle léger `gpt-6-luna`, effort élevé, ne modifie rien, rend les défauts classés. |
 | `skills/nouveau-projet` | `$nouveau-projet` prépare un projet : AGENTS.md, plan, mémoire, sommaire. |
 | `modeles/AGENTS-global.md` | Le modèle de ton règlement, rempli avec toi par Codex. |
+
+## Réglages
+
+Facultatif, dans `~/.codex/memoire/reglages.json` :
+
+```json
+{ "verification": true, "relecture": true, "relecture_lignes": 40, "relecture_fichiers": 3 }
+```
+
+Quand Codex lève la vérification faute de fait à vérifier, il note sa raison dans `~/.codex/memoire/verifications.log`.
 
 ## Sécurité
 
 1. Tout reste sur ton ordinateur, dans `~/.codex` et `~/.agents`. Le kit n'envoie rien sur internet.
 2. `installer.mjs` sauvegarde `hooks.json` et `config.toml` avant de les modifier (fichiers `.avant-kit-<date>`), et ne touche pas aux hooks qui ne sont pas les siens.
 3. Codex ne lance aucun hook avant que tu l'approuves : Paramètres, Hooks, Configuration utilisateur, Tout approuver.
-4. Installe toujours une version précise (un tag, par exemple `v1.0.0`), jamais la branche en cours.
+4. Installe toujours une version précise (un tag, par exemple `v1.1.0`), jamais la branche en cours.
 
 ## Installation
 
@@ -35,4 +48,4 @@ Relancer `installer.mjs` après une mise à jour du kit ou de Node.js est sans r
 
 ## Désinstaller
 
-Supprime les 4 entrées du kit dans `~/.codex/hooks.json` (ou remets la sauvegarde `.avant-kit-<date>`), le dossier `~/.codex/hooks`, et `~/.agents/skills/nouveau-projet`.
+Supprime les entrées du kit dans `~/.codex/hooks.json` (celles qui pointent vers `~/.codex/hooks/`, ou remets la sauvegarde `.avant-kit-<date>`), le dossier `~/.codex/hooks`, `~/.codex/agents/relecteur.toml` et `~/.agents/skills/nouveau-projet`.
