@@ -22,8 +22,9 @@ try {
   // 1. Dossiers et scripts
   fs.mkdirSync(dHooks, { recursive: true });
   fs.mkdirSync(path.join(dMem, 'etat'), { recursive: true });
-  const SCRIPTS = ['memoire.mjs', 'consignes.mjs', 'projet.mjs', 'securite.mjs', 'verification.mjs', 'relecture.mjs'];
+  const SCRIPTS = ['memoire.mjs', 'consignes.mjs', 'projet.mjs', 'accord.mjs', 'verification.mjs', 'relecture.mjs'];
   for (const s of SCRIPTS) fs.copyFileSync(path.join(KIT, 'hooks', s), path.join(dHooks, s));
+  fs.rmSync(path.join(dHooks, 'securite.mjs'), { force: true });   // ancien nom (v1.2.1 et avant)
   ok(SCRIPTS.length + ' hooks copies dans ' + slash(dHooks));
 
   // 1 ter. Sous-agent relecteur (petit modele, sans contexte)
@@ -59,7 +60,7 @@ try {
     const p = path.join(dHooks, s);
     return { type: 'command', command: `"${node}" "${p}"`, commandWindows: `"${slash(node)}" "${slash(p)}"` };
   };
-  const nous = /[\\/]\.codex[\\/]hooks[\\/](memoire|consignes|projet|securite|verification|relecture)\.mjs/;
+  const nous = /[\\/]\.codex[\\/]hooks[\\/](memoire|consignes|projet|securite|accord|verification|relecture)\.mjs/;
   for (const ev of Object.keys(conf.hooks)) {
     conf.hooks[ev] = (conf.hooks[ev] || [])
       .map(g => ({ ...g, hooks: (g.hooks || []).filter(x => !nous.test(String(x.command || ''))) }))
@@ -70,7 +71,7 @@ try {
   ajout('SessionStart', { hooks: [h('memoire.mjs'), h('projet.mjs')] });
   ajout('PostModelRequest', { hooks: [h('memoire.mjs')] });
   ajout('UserPromptSubmit', { hooks: [h('consignes.mjs'), h('verification.mjs'), h('relecture.mjs')] });
-  ajout('PreToolUse', { matcher: '^Bash$', hooks: [h('securite.mjs')] });
+  ajout('PreToolUse', { matcher: '^Bash$', hooks: [h('accord.mjs')] });
   ajout('PreToolUse', { matcher: '^(apply_patch|Edit|Write)$', hooks: [h('verification.mjs')] });
   ajout('PostToolUse', { matcher: '^(Bash|mcp__.*)$', hooks: [h('verification.mjs')] });
   ajout('PostToolUse', { matcher: '^(apply_patch|Edit|Write)$', hooks: [h('relecture.mjs')] });
@@ -78,7 +79,7 @@ try {
   ajout('Stop', { hooks: [h('relecture.mjs')] });
   sauver(fj);
   fs.writeFileSync(fj, JSON.stringify(conf, null, 2) + '\n');
-  ok('hooks.json : 13 branchements (demarrage, reponse, message, securite, verification, relecture)');
+  ok('hooks.json : 13 branchements (demarrage, reponse, message, accord des skills, verification, relecture)');
 
   // 4. config.toml : dossier memoire ecrivable, Context7
   const ft = path.join(codex, 'config.toml');

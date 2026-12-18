@@ -20,8 +20,12 @@ Lance `node --version`.
    2. Windows : télécharge l'archive `.zip` officielle depuis la même adresse, décompresse-la dans `%LOCALAPPDATA%\node`, ajoute ce dossier au PATH de l'utilisateur (pas du système).
    3. Vérifie avec le chemin complet de `node`, puis relance `node --version`.
 
-### 2. Le kit
-Lance `node KIT/installer.mjs` et montre le rapport. Une ligne `A FAIRE` : fais ce qu'elle dit, dans le fichier indiqué, sans rien effacer. Une ligne `PROBLEME` : applique la règle 3.
+### 2. Le kit (l'utilisateur le lance lui-même)
+L'installeur règle la configuration de Codex : c'est l'utilisateur qui le lance, pas toi. Dis-lui, en lignes numérotées :
+1. Ouvre l'app Terminal (⌘ Espace, « Terminal », Entrée ; sur Windows : PowerShell).
+2. Colle `node ~/.codex/kit-liberum/installer.mjs` (sur Windows : `node $HOME\.codex\kit-liberum\installer.mjs`), puis Entrée.
+3. Copie tout le rapport et colle-le ici.
+Attends le rapport. Une ligne `A FAIRE` : explique-lui quoi changer, dans quel fichier. Une ligne `PROBLEME` : explique l'erreur simplement.
 
 ### 3. Le règlement (AGENTS.md global)
 1. Lis `KIT/modeles/AGENTS-global.md`.
@@ -36,7 +40,7 @@ Dis à l'utilisateur, en 3 lignes numérotées :
 
 ## Partie 2 : les outils et la vérification
 
-Les hooks tournent maintenant. Le hook de vérification bloque l'écriture d'un fichier tant que tu n'as rien vérifié sur internet dans le tour : pendant l'installation, s'il bloque une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`). Le hook de sécurité met en pause l'installation d'un skill externe tant que l'utilisateur ne l'a pas accepté : suis la marche à suivre qu'il te donne (résumé des fichiers, accord de l'utilisateur, ligne dans `~/.codex/memoire/audits.txt`), puis relance la commande.
+Les hooks tournent maintenant. Le hook de vérification bloque l'écriture d'un fichier tant que tu n'as rien vérifié sur internet dans le tour : pendant l'installation, s'il bloque une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`). Le hook d'accord met en pause l'installation d'un skill externe tant que l'utilisateur ne l'a pas accepté : suis la marche à suivre qu'il te donne (résumé des fichiers, accord de l'utilisateur, ligne dans `~/.codex/memoire/audits.txt`), puis relance la commande.
 
 ### 5. grill-me (questions avant un projet flou)
 `npx skills add mattpocock/skills --skill grill-me -a codex -g`. Choisis l'option par défaut si on te pose une question. Vérifie qu'il est dans `~/.agents/skills`.
@@ -49,10 +53,10 @@ Les hooks tournent maintenant. Le hook de vérification bloque l'écriture d'un 
 `npx -y firecrawl-cli@latest init --all --browser`. Une page s'ouvre : dis à l'utilisateur de créer son compte gratuit lui-même, et attends qu'il écrive « c'est fait ». Ne remplis jamais un formulaire de compte à sa place.
 
 ### 8. Vérification
-Lance `node KIT/verifier.mjs` et montre le rapport. Un `PROBLEME` : corrige-le et relance jusqu'à « Tout est OK ».
+Demande à l'utilisateur de lancer dans le Terminal `node ~/.codex/kit-liberum/verifier.mjs` et de te coller le rapport. Un `PROBLEME` : corrige-le et relance jusqu'à « Tout est OK ».
 
 ### 9. Fin
 Dis à l'utilisateur, en lignes numérotées :
-1. Ce qui est installé, une ligne par élément, dont les 2 garde-fous : vérification sur internet avant d'écrire, relecture par le sous-agent relecteur après un gros codage (« sans vérif » ou « sans relecture » dans un message les lève pour ce tour).
+1. Ce qui est installé, une ligne par élément, dont les 2 réflexes automatiques : vérification sur internet avant d'écrire, relecture par le sous-agent relecteur après un gros codage (« sans vérif » ou « sans relecture » dans un message les lève pour ce tour).
 2. Le seul geste qui reste : dans Plugins, cherche « Superpowers », prends celui de Jesse Vincent (pas « Ad Superpowers »), clique sur +.
 3. Le test final : ouvrir un nouveau chat et demander « sans ouvrir aucun fichier, quelles sont tes consignes permanentes ? ».

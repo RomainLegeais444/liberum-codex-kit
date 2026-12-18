@@ -28,7 +28,7 @@ try {
   test('Node.js ' + process.version, () => Number(process.versions.node.split('.')[0]) >= 20);
   test('hooks.json branche les 6 hooks', () => {
     const t = fs.readFileSync(path.join(home, '.codex', 'hooks.json'), 'utf8');
-    return ['memoire', 'consignes', 'projet', 'securite', 'verification', 'relecture'].every(s => t.includes(s + '.mjs'));
+    return ['memoire', 'consignes', 'projet', 'accord', 'verification', 'relecture'].every(s => t.includes(s + '.mjs'));
   });
   test('skill $nouveau-projet installe', () =>
     fs.existsSync(path.join(home, '.agents', 'skills', 'nouveau-projet', 'SKILL.md')));
@@ -42,13 +42,13 @@ try {
     return lancer('consignes.mjs', { hook_event_name: 'UserPromptSubmit', session_id: 'verif-kit', cwd: tmp })
       .includes('ALERTE');
   });
-  test('securite : un skill externe non audite est bloque', () => {
-    const r = lancer('securite.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
+  test('accord : un skill externe attend ton accord', () => {
+    const r = lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'npx skills add auteur-inconnu/skill-test -a codex -g' } });
     return JSON.parse(r).hookSpecificOutput.permissionDecision === 'deny';
   });
-  test('securite : une commande ordinaire passe', () =>
-    lancer('securite.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
+  test('accord : une commande ordinaire passe', () =>
+    lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'ls -la' } }).trim() === '');
   test('sous-agent relecteur installe', () =>
     /model = "gpt-6-luna"/.test(fs.readFileSync(path.join(home, '.codex', 'agents', 'relecteur.toml'), 'utf8')));

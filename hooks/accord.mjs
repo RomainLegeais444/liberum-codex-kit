@@ -1,4 +1,4 @@
-// Hook PreToolUse (Bash) : bloque l'installation d'un skill venu de l'exterieur
+// Hook PreToolUse (Bash) : met en pause l'installation d'un skill venu de l'exterieur
 // tant que Codex ne l'a pas audite et que l'utilisateur n'a pas dit oui.
 // Un skill approuve est note dans ~/.codex/memoire/audits.txt (une ligne :
 // "sur <source>"). Aucune ligne pour cette source : la commande est refusee
