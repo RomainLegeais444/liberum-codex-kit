@@ -7,6 +7,8 @@ Règles, pendant toute l'installation :
 2. Tu écris seulement dans `~/.codex`, `~/.agents`, `~/.local` et le dossier global de npm. Pour tout autre endroit, demande d'abord.
 3. Une étape échoue : lis l'erreur, corrige la cause, réessaie une fois. Échoue encore : arrête-toi, montre l'erreur et explique-la simplement.
 4. Ne passe à l'étape suivante que si la précédente est réussie.
+5. C'est toi qui mènes jusqu'au bout : l'utilisateur ne sait pas ce qui vient après. Au départ, annonce le déroulé en une ligne (« 4 étapes : Node, le kit, ton règlement, les automatismes »). Après chaque étape, écris « Étape X sur 4 faite. Maintenant : … » et enchaîne tout de suite, sans attendre qu'on te relance.
+6. Quand tu attends l'utilisateur, dis exactement quoi faire et ce qu'il doit te répondre (« colle le rapport ici », « écris valide »). Dès qu'il répond, reprends à l'étape suivante.
 
 Le kit est dans le dossier où se trouve ce fichier ; on l'appelle `KIT` ci-dessous.
 
@@ -37,11 +39,15 @@ Attends le rapport. Une ligne `A FAIRE` : explique-lui quoi changer, dans quel f
 5. Il demande un changement : fais-le et remontre le fichier entier. Il valide : enregistre-le dans `~/.codex/AGENTS.md`. Un fichier existe déjà : fusionne, ne supprime rien sans le dire.
 6. Dis-lui en une phrase : « Le reste se met à jour tout seul : ton plan, ta mémoire, ton sommaire, et une règle de plus à chaque correction. »
 
-### 4. Fin de la partie 1
-Dis à l'utilisateur, en 3 lignes numérotées :
-1. Ouvre les Paramètres de l'app, cherche « hooks », ouvre Hooks, puis Configuration utilisateur, puis Tout approuver.
-2. Quitte complètement l'app ChatGPT et rouvre-la.
-3. Dans un nouveau chat de ce projet, colle le prompt 2 du guide.
+### 4. Les automatismes (dernière étape de la partie 1)
+Écris « Étape 4 sur 4 : tes automatismes. C'est toi qui dis oui, je ne peux pas le faire à ta place. », puis, en lignes numérotées :
+1. Ouvre les Paramètres de l'app (⌘ virgule).
+2. Dans la colonne de gauche, partie Programmation, clique sur Hooks.
+3. Clique sur Configuration utilisateur.
+4. Clique sur Tout approuver. Tous les interrupteurs passent au bleu.
+5. Quitte complètement l'app ChatGPT (⌘ Q) et rouvre-la.
+6. Ouvre un nouveau chat dans ton projet et colle le message 2 du guide.
+Termine par : « Partie 1 finie. Écris-moi "c'est fait" si tu bloques sur un de ces gestes. »
 
 ## Partie 2 : les outils et la vérification
 
