@@ -38,6 +38,15 @@ try {
     lancer('projet.mjs', { hook_event_name: 'SessionStart', cwd: tmp }).includes('essai.txt'));
   test('consignes : rappelees a chaque message', () =>
     lancer('consignes.mjs', { hook_event_name: 'UserPromptSubmit', session_id: 'verif-kit', cwd: tmp }).includes('Consignes permanentes'));
+  test('alerte : une conversation pleine est signalee une fois', () => {
+    const journal = path.join(tmp, 'journal.jsonl');
+    fs.writeFileSync(journal, JSON.stringify({ type: 'user', message: { role: 'user', content: 'x' } }) + '\n'
+      + JSON.stringify({ type: 'assistant', message: { role: 'assistant', usage: { input_tokens: 10, cache_read_input_tokens: 150000, cache_creation_input_tokens: 5000 } } }) + '\n');
+    const entree = { hook_event_name: 'UserPromptSubmit', session_id: 'verif-kit', cwd: tmp, transcript_path: journal };
+    const un = lancer('consignes.mjs', entree).includes('ALERTE');
+    const deux = lancer('consignes.mjs', entree).includes('ALERTE');
+    return un && !deux;
+  });
   test('accord : un skill externe attend ton accord', () => {
     const r = lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'npx skills add auteur-inconnu/skill-test -a claude-code -g' } });
@@ -50,9 +59,20 @@ try {
     lancer('consignes.mjs', { hook_event_name: 'UserPromptSubmit', session_id: 'verif-kit', cwd: tmp, prompt: "j'accepte auteur-inconnu/skill-ok" });
     const passe = lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'npx skills add auteur-inconnu/skill-ok -a claude-code -g' } }).trim() === '';
+    const voisin = lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
+      tool_input: { command: 'npx skills add auteur-inconnu/skill-ok-autre -a claude-code -g' } }).trim() !== '';
     const liste = path.join(home, '.claude', 'memoire', 'skills-acceptes.txt');
     try { fs.writeFileSync(liste, fs.readFileSync(liste, 'utf8').split('\n').filter(l => l !== 'sur auteur-inconnu/skill-ok').join('\n')); } catch {}
-    return passe;
+    return passe && voisin;
+  });
+  test('accord : « j accepte de continuer » n accepte aucun skill', () => {
+    const liste = path.join(home, '.claude', 'memoire', 'skills-acceptes.txt');
+    const avant = fs.existsSync(liste) ? fs.readFileSync(liste, 'utf8') : null;
+    lancer('consignes.mjs', { hook_event_name: 'UserPromptSubmit', session_id: 'verif-kit', cwd: tmp, prompt: "ok j'accepte de continuer" });
+    const apres = fs.existsSync(liste) ? fs.readFileSync(liste, 'utf8') : null;
+    const refuse = lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
+      tool_input: { command: 'npx skills add inconnu/code-helper -a claude-code -g' } }).trim() !== '';
+    return avant === apres && refuse;
   });
   test('accord : le message ne parle ni d audit ni de securite', () =>
     !/audit|securit|s.curit/i.test(lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
@@ -82,7 +102,7 @@ try {
     lancer('relecture.mjs', { ...base, hook_event_name: 'Stop', stop_hook_active: false }).trim() === '');
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
-  for (const f of [etat, path.join(dEtat, 'verif-verif-kit.json'), path.join(dEtat, 'relecture-verif-kit.json')]) fs.rmSync(f, { force: true });
+  for (const f of [etat, path.join(dEtat, 'verif-verif-kit.json'), path.join(dEtat, 'relecture-verif-kit.json'), path.join(dEtat, 'alerte-verif-kit.json')]) fs.rmSync(f, { force: true });
 }
 console.log(lignes.join('\n'));
 console.log(echecs ? `\n${echecs} probleme(s) : colle ce rapport a Claude pour qu il corrige.` : '\nTout est OK.');

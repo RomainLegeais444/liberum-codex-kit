@@ -31,10 +31,12 @@ if (!source) process.exit(0);
 const dMem = path.join(os.homedir(), '.codex', 'memoire');
 let acceptes = '';
 for (const f of ['skills-acceptes.txt', 'audits.txt']) { try { acceptes += fs.readFileSync(path.join(dMem, f), 'utf8') + '\n'; } catch {} }
+// Meme source exactement (adresse GitHub, .git et / final ignores) : une inclusion laisserait passer d'autres skills.
+const norme = s => String(s).trim().replace(/["']/g, '').replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '').toLowerCase();
 const ok = acceptes.split('\n').some(l => {
   const [verdict, ...reste] = l.trim().split(/\s+/);
   const s = reste.join(' ');
-  return verdict === 'sur' && s && (source.includes(s) || s.includes(source));
+  return verdict === 'sur' && s && norme(s) === norme(source);
 });
 if (ok) process.exit(0);
 

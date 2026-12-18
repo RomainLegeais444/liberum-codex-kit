@@ -3,7 +3,6 @@ import os from 'node:os';
 import path from 'node:path';
 
 const home = os.homedir();
-const etat = path.join(home, '.claude', 'memoire', 'etat');
 const lire = (f, n) => fs.existsSync(f)
   ? fs.readFileSync(f, 'utf8').slice(0, n) : '';
 let e = {};
@@ -12,17 +11,6 @@ const cwd = e.cwd || process.cwd();
 const out = [];
 
 try {
-  if (e.hook_event_name === 'PostModelRequest') {
-    const t = e.token_usage && e.token_usage.input_tokens;
-    if (typeof t === 'number') {
-      fs.mkdirSync(etat, { recursive: true });
-      const sf = path.join(etat, (e.session_id || 'x') + '.json');
-      const a = fs.existsSync(sf) ? JSON.parse(lire(sf)) : {};
-      a.tokens = t;
-      a.model = e.model || '';
-      fs.writeFileSync(sf, JSON.stringify(a));
-    }
-  }
   if (e.hook_event_name === 'SessionStart') {
     const plan = path.join(cwd, '00-PLAN.md');
     const mem = path.join(cwd, 'MEMORY.md');

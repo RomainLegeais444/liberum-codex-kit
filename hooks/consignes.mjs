@@ -8,7 +8,8 @@ let e = {};
 try { e = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch {}
 const cwd = e.cwd || process.cwd();
 // « j'accepte auteur/skill » dans un message : le skill rejoint la liste des skills acceptes.
-const accepte = String(e.prompt || '').match(/j\W?accepte\s+(?:le\s+skill\s+)?([\w.@:/-]+)/i);
+// Seulement une vraie source (auteur/skill, adresse, --skills=...) : « j'accepte de continuer » n'ajoute rien.
+const accepte = String(e.prompt || '').match(/j\W?accepte\s+(?:le\s+skill\s+)?(https?:\/\/[\w.@:/~%+-]+|--skills=[\w.-]+|[\w.@-]+\/[\w.@/-]+)/i);
 if (accepte) {
   const dMem = path.join(home, '.codex', 'memoire');
   const liste = path.join(dMem, 'skills-acceptes.txt');

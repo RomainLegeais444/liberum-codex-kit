@@ -29,14 +29,19 @@ try {
   const dAgents = path.join(claude, 'agents');
   fs.mkdirSync(dAgents, { recursive: true });
   const fa = path.join(dAgents, 'relecteur.md');
+  const autre = (f, src) => fs.existsSync(f) && fs.readFileSync(f, 'utf8') !== fs.readFileSync(src, 'utf8');
+  const aSoi = autre(fa, path.join(KIT, 'agents', 'relecteur.md'));
   sauver(fa);
   fs.copyFileSync(path.join(KIT, 'agents', 'relecteur.md'), fa);
-  ok('sous-agent relecteur installe dans ' + slash(fa));
+  ok('sous-agent relecteur installe dans ' + slash(fa) + (aSoi ? ' (ton ancien relecteur.md est garde a cote, en .avant-kit-' + date + ')' : ''));
 
   // 3. Skill nouveau-projet (skill du kit, donc deja accepte)
   const dSkill = path.join(claude, 'skills', 'nouveau-projet');
+  const fSkill = path.join(dSkill, 'SKILL.md');
+  const sSoi = autre(fSkill, path.join(KIT, 'skills', 'nouveau-projet', 'SKILL.md'));
+  if (sSoi) sauver(fSkill);
   fs.cpSync(path.join(KIT, 'skills', 'nouveau-projet'), dSkill, { recursive: true });
-  ok('skill /nouveau-projet installe dans ' + slash(dSkill));
+  ok('skill /nouveau-projet installe dans ' + slash(dSkill) + (sSoi ? ' (ton ancien SKILL.md est garde a cote, en .avant-kit-' + date + ')' : ''));
 
   // 4. Carnet d'habitudes et liste des skills acceptes
   const hab = path.join(dMem, 'HABITUDES.md');

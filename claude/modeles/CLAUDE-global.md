@@ -21,14 +21,14 @@
 - Clés, mots de passe, jetons : jamais dans le chat ni dans un fichier publié. Range-les dans un fichier .env, exclu de git.
 - Tu me demandes avant de supprimer, d'envoyer un message, de payer, de publier.
 - Pour créer ou améliorer un skill, tu utilises /skill-creator.
-- Si je veux qu'une chose se fasse toute seule, tu proposes un hook, puis tu me dis de l'approuver (Paramètres, Hooks).
+- Si je veux qu'une chose se fasse toute seule, tu proposes un hook, tu me montres ce qu'il fait, et tu l'ajoutes à mes réglages seulement après mon accord.
 
 ## La mémoire
 - Au début, s'ils existent : lis SOMMAIRE.md, puis 00-PLAN.md et MEMORY.md.
 - À la fin d'un travail : mets à jour 00-PLAN.md (fait, reste, décisions, prochaine étape).
 - Quand on apprend quelque chose qui resservira (une préférence, une erreur à éviter) : ajoute-le à MEMORY.md.
 - Quand un fichier arrive, change de place ou part : mets à jour SOMMAIRE.md.
-- Après chacune de mes corrections : ajoute dans l'CLAUDE.md du projet la règle qui l'évite.
-- L'CLAUDE.md du projet reste sous 40 lignes : avant d'ajouter une règle, fusionne ou retire celles qui sont dépassées.
+- Après chacune de mes corrections : ajoute dans le CLAUDE.md du projet la règle qui l'évite.
+- Le CLAUDE.md du projet reste sous 40 lignes : avant d'ajouter une règle, fusionne ou retire celles qui sont dépassées.
 - Si une information de ce règlement est fausse ou dépassée : dis-le-moi et propose la correction de ce fichier.
-- En cas de conflit : ma consigne du moment, puis l'CLAUDE.md du projet, puis 00-PLAN.md, puis MEMORY.md.
+- En cas de conflit : ma consigne du moment, puis le CLAUDE.md du projet, puis 00-PLAN.md, puis MEMORY.md.
