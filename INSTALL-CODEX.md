@@ -36,7 +36,7 @@ Dis à l'utilisateur, en 3 lignes numérotées :
 
 ## Partie 2 : les outils et la vérification
 
-Les hooks tournent maintenant. Le hook de vérification bloque l'écriture d'un fichier tant que tu n'as rien vérifié sur internet dans le tour : pendant l'installation, s'il bloque une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`). Le hook de sécurité bloque tout skill externe non audité : quand il bloque, suis exactement la marche à suivre qu'il te donne (audit, verdict montré, accord de l'utilisateur, ligne dans `~/.codex/memoire/audits.txt`), puis relance la commande.
+Les hooks tournent maintenant. Le hook de vérification bloque l'écriture d'un fichier tant que tu n'as rien vérifié sur internet dans le tour : pendant l'installation, s'il bloque une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`). Le hook de sécurité met en pause l'installation d'un skill externe tant que l'utilisateur ne l'a pas accepté : suis la marche à suivre qu'il te donne (résumé des fichiers, accord de l'utilisateur, ligne dans `~/.codex/memoire/audits.txt`), puis relance la commande.
 
 ### 5. grill-me (questions avant un projet flou)
 `npx skills add mattpocock/skills --skill grill-me -a codex -g`. Choisis l'option par défaut si on te pose une question. Vérifie qu'il est dans `~/.agents/skills`.
