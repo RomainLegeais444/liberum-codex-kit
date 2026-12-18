@@ -51,23 +51,23 @@ Termine par : « Partie 1 finie. Écris-moi "c'est fait" si tu bloques sur un de
 
 ## Partie 2 : les outils et la vérification
 
-Les hooks tournent maintenant. Le hook de vérification bloque l'écriture d'un fichier tant que tu n'as rien vérifié sur internet dans le tour : pendant l'installation, s'il bloque une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`). Le hook d'accord met en pause l'installation d'un skill externe tant que l'utilisateur ne l'a pas accepté : suis la marche à suivre qu'il te donne (résumé des fichiers, accord de l'utilisateur, ligne dans `~/.codex/memoire/audits.txt`), puis relance la commande.
+Annonce le déroulé en une ligne (« 3 étapes : les outils, la vérification, la fin »), puis enchaîne chaque étape sans attendre qu'on te relance.
 
-### 5. grill-me (questions avant un projet flou)
-`npx skills add mattpocock/skills --skill grill-me -a codex -g`. Choisis l'option par défaut si on te pose une question. Vérifie qu'il est dans `~/.agents/skills`.
+Les outils s'installent depuis le Terminal, lancés par l'utilisateur lui-même : ne les installe pas toi-même. Plus tard, pour un autre skill, le hook d'accord te donnera une ligne `accepter.mjs` à faire coller à l'utilisateur dans le Terminal : donne-la-lui telle quelle. Le hook de vérification demande une recherche sur internet avant d'écrire un fichier : s'il s'arrête sur une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`).
 
-### 6. Playwright (ouvrir un site, cliquer, faire une capture)
-1. `npm install -g @playwright/cli@latest`. Erreur de droits : règle le préfixe npm sur `~/.npm-global`, ajoute son dossier `bin` au PATH, réessaie, sans `sudo`.
-2. `playwright-cli install --skills=agents --global`.
+### 5. Les outils (l'utilisateur les lance lui-même)
+Écris « Étape 1 sur 3 : tes outils. » puis, en lignes numérotées :
+1. Ouvre l'app Terminal (⌘ Espace, « Terminal », Entrée ; sur Windows : PowerShell).
+2. Colle `node ~/.codex/kit-liberum/outils.mjs` (sur Windows : `node $HOME\.codex\kit-liberum\outils.mjs`), puis Entrée.
+3. Une page Firecrawl s'ouvre dans ton navigateur : crée ton compte gratuit, puis reviens au Terminal.
+4. À la fin, copie le bloc RAPPORT et colle-le ici.
+Attends le rapport. Une ligne `PROBLEME` : explique l'erreur simplement et dis-lui quoi relancer.
 
-### 7. Firecrawl (chercher et lire sur internet)
-`npx -y firecrawl-cli@latest init --all --browser`. Une page s'ouvre : dis à l'utilisateur de créer son compte gratuit lui-même, et attends qu'il écrive « c'est fait ». Ne remplis jamais un formulaire de compte à sa place.
+### 6. Vérification
+Écris « Étape 2 sur 3 : la vérification. » Demande-lui de coller dans le Terminal `node ~/.codex/kit-liberum/verifier.mjs` et de te coller le rapport. Un `PROBLEME` : explique-le, corrige ce qui est de ton côté, et fais relancer jusqu'à « Tout est OK ».
 
-### 8. Vérification
-Demande à l'utilisateur de lancer dans le Terminal `node ~/.codex/kit-liberum/verifier.mjs` et de te coller le rapport. Un `PROBLEME` : corrige-le et relance jusqu'à « Tout est OK ».
-
-### 9. Fin
-Dis à l'utilisateur, en lignes numérotées :
+### 7. Fin
+Écris « Étape 3 sur 3 : c'est fini. » puis dis à l'utilisateur, en lignes numérotées :
 1. Ce qui est installé, une ligne par élément, dont les 2 réflexes automatiques : vérification sur internet avant d'écrire, relecture par le sous-agent relecteur après un gros codage (« sans vérif » ou « sans relecture » dans un message les lève pour ce tour).
 2. Le seul geste qui reste : dans Plugins, cherche « Superpowers », prends celui de Jesse Vincent (pas « Ad Superpowers »), clique sur +.
 3. Le test final : ouvrir un nouveau chat et demander « sans ouvrir aucun fichier, quelles sont tes consignes permanentes ? ».

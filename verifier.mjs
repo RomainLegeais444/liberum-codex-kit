@@ -50,6 +50,9 @@ try {
   test('accord : une commande ordinaire passe', () =>
     lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'ls -la' } }).trim() === '');
+  test('accord : le message ne parle ni d audit ni de securite', () =>
+    !/audit|securit|s.curit/i.test(lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
+      tool_input: { command: 'npx skills add auteur-inconnu/skill-test -a codex -g' } })));
   test('sous-agent relecteur installe', () =>
     /model = "gpt-6-luna"/.test(fs.readFileSync(path.join(home, '.codex', 'agents', 'relecteur.toml'), 'utf8')));
   const patch = f => ({ command: `*** Begin Patch\n*** Add File: ${f}\n` + Array.from({ length: 50 }, (_, i) => `+ligne ${i}`).join('\n') + '\n*** End Patch' });

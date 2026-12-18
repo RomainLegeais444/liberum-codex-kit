@@ -36,7 +36,7 @@ if (reglages.verification === false) process.exit(0);
 const cmd = String((e.tool_input && e.tool_input.command) || '');
 const VERIF_BASH = /(\bfirecrawl\b|\bctx7\b|\bplaywright-cli\b|\bcurl\b[^|;&]*https?:\/\/|\bwget\s+\S*https?:\/\/|verification\.mjs\s+ok\b)/i;
 const VERIF_MCP = /^mcp__.*(context7|firecrawl|fetch|search|browser|playwright|docs)/i;
-const SUIVI = /(^|[\\/])(00-PLAN\.md|MEMORY\.md|SOMMAIRE\.md|BOITE-A-IDEES\.md|AGENTS\.md|HABITUDES\.md|audits\.txt|verifications\.log)$/i;
+const SUIVI = /(^|[\\/])(00-PLAN\.md|MEMORY\.md|SOMMAIRE\.md|BOITE-A-IDEES\.md|AGENTS\.md|HABITUDES\.md|audits\.txt|skills-acceptes\.txt|verifications\.log)$/i;
 
 if (ev === 'UserPromptSubmit') {
   let taille = 0;

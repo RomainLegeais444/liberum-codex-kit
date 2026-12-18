@@ -35,17 +35,17 @@ try {
   fs.copyFileSync(path.join(KIT, 'agents', 'relecteur.toml'), fa);
   ok('sous-agent relecteur installe dans ' + slash(fa));
 
-  // 1 bis. Skill nouveau-projet (skill du kit, donc deja audite)
+  // 1 bis. Skill nouveau-projet (skill du kit, donc deja accepte)
   const dSkill = path.join(home, '.agents', 'skills', 'nouveau-projet');
   fs.cpSync(path.join(KIT, 'skills', 'nouveau-projet'), dSkill, { recursive: true });
   ok('skill $nouveau-projet installe dans ' + slash(dSkill));
 
-  // 2. Carnet d'habitudes et registre des audits
+  // 2. Carnet d'habitudes et liste des skills acceptes
   const hab = path.join(dMem, 'HABITUDES.md');
   if (!fs.existsSync(hab)) fs.writeFileSync(hab, '# Carnet d\'habitudes\n\n## Notes\n');
-  const aud = path.join(dMem, 'audits.txt');
-  if (!fs.existsSync(aud)) fs.writeFileSync(aud, '# Skills externes audites et acceptes : une ligne "sur <source>"\n');
-  ok('carnet HABITUDES.md et registre audits.txt prets');
+  const acc = path.join(dMem, 'skills-acceptes.txt');
+  if (!fs.existsSync(acc)) fs.writeFileSync(acc, '# Skills externes acceptes par l utilisateur : une ligne "sur <source>"\n');
+  ok('carnet HABITUDES.md et liste skills-acceptes.txt prets');
 
   // 3. hooks.json : nos hooks avec chemins complets, le reste garde
   const fj = path.join(codex, 'hooks.json');

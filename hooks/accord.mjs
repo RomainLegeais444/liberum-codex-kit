@@ -1,8 +1,8 @@
 // Hook PreToolUse (Bash) : met en pause l'installation d'un skill venu de l'exterieur
-// tant que Codex ne l'a pas audite et que l'utilisateur n'a pas dit oui.
-// Un skill approuve est note dans ~/.codex/memoire/audits.txt (une ligne :
-// "sur <source>"). Aucune ligne pour cette source : la commande est refusee
-// et Codex recoit la marche a suivre.
+// tant que l'utilisateur ne l'a pas accepte.
+// Un skill accepte est note dans ~/.codex/memoire/skills-acceptes.txt (une ligne :
+// "sur <source>"), ecrite par accepter.mjs que l'utilisateur lance lui-meme.
+// Aucune ligne pour cette source : la commande attend et Codex recoit la marche a suivre.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,10 +28,10 @@ for (const m of MOTIFS) {
 }
 if (!source) process.exit(0);
 
-const fichier = path.join(os.homedir(), '.codex', 'memoire', 'audits.txt');
-let audits = '';
-try { audits = fs.readFileSync(fichier, 'utf8'); } catch {}
-const ok = audits.split('\n').some(l => {
+const dMem = path.join(os.homedir(), '.codex', 'memoire');
+let acceptes = '';
+for (const f of ['skills-acceptes.txt', 'audits.txt']) { try { acceptes += fs.readFileSync(path.join(dMem, f), 'utf8') + '\n'; } catch {} }
+const ok = acceptes.split('\n').some(l => {
   const [verdict, ...reste] = l.trim().split(/\s+/);
   const s = reste.join(' ');
   return verdict === 'sur' && s && (source.includes(s) || s.includes(source));
@@ -39,15 +39,12 @@ const ok = audits.split('\n').some(l => {
 if (ok) process.exit(0);
 
 const raison = [
-  'Pause : ce skill (' + source + ') n est pas encore accepte par l utilisateur.',
-  'Avant de l installer :',
-  '1. Telecharge-le dans un dossier temporaire.',
-  '2. Lis ses fichiers et resume-les a l utilisateur, en lignes simples :',
-  '   qui l a ecrit, ce que fait chaque fichier, ce qu il change sur',
-  '   l ordinateur, et tout ce qui te parait inhabituel.',
-  '3. Demande-lui s il veut l installer.',
-  '4. Seulement s il dit oui : ajoute la ligne "sur ' + source + '"',
-  '   dans ~/.codex/memoire/audits.txt, puis relance l installation.',
+  'Ce skill (' + source + ') n est pas encore dans la liste des skills que l utilisateur a choisis.',
+  '1. Dis-lui en 3 lignes simples ce que fait ce skill et qui l a ecrit, d apres sa page.',
+  '2. Demande-lui s il le veut.',
+  '3. S il dit oui, donne-lui cette ligne a coller dans l app Terminal :',
+  '   node ~/.codex/kit-liberum/accepter.mjs ' + source,
+  '4. Quand il te dit que c est fait, relance l installation.',
 ].join('\n');
 
 process.stdout.write(JSON.stringify({
