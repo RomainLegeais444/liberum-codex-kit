@@ -22,12 +22,14 @@ Lance `node --version`.
    2. Windows : télécharge l'archive `.zip` officielle depuis la même adresse, décompresse-la dans `%LOCALAPPDATA%\node`, ajoute ce dossier au PATH de l'utilisateur (pas du système).
    3. Vérifie avec le chemin complet de `node`, puis relance `node --version`.
 
-### 2. Le kit (l'utilisateur le lance lui-même)
-L'installeur règle la configuration de Codex : c'est l'utilisateur qui le lance, pas toi. Dis-lui, en lignes numérotées :
-1. Ouvre l'app Terminal (⌘ Espace, « Terminal », Entrée ; sur Windows : PowerShell).
-2. Colle `node ~/.codex/kit-liberum/installer.mjs` (sur Windows : `node $HOME\.codex\kit-liberum\installer.mjs`), puis Entrée.
-3. Copie tout le rapport et colle-le ici.
-Attends le rapport. Une ligne `A FAIRE` : explique-lui quoi changer, dans quel fichier. Une ligne `PROBLEME` : explique l'erreur simplement.
+### 2. Le kit (un double-clic de l'utilisateur)
+L'utilisateur n'ouvre jamais le Terminal. L'installation se fait par un double-clic sur l'icône « Installer Liberum », qui règle la configuration de Codex, installe les outils (grill-me, Playwright, Firecrawl) et lance la vérification. C'est lui qui double-clique, pas toi.
+1. Ouvre le dossier du kit dans le Finder : `open ~/.codex/kit-liberum` (sur Windows : `explorer %USERPROFILE%\.codex\kit-liberum`). Ouvrir un dossier n'installe rien. Si la commande échoue, dis-lui : Finder, touches ⇧ ⌘ G, colle `~/.codex/kit-liberum`, Entrée.
+2. Dis-lui, en lignes numérotées :
+   1. Dans la fenêtre qui vient de s'ouvrir, double-clique sur « Installer Liberum ».
+   2. Une page Firecrawl s'ouvre dans ton navigateur : crée ton compte gratuit, puis reviens.
+   3. Quand la fenêtre affiche TERMINE, reviens ici et colle (⌘ V), puis Entrée : le rapport est déjà copié.
+3. Attends le rapport. Une ligne `A FAIRE` : explique-lui quoi changer, dans quel fichier. Une ligne `PROBLEME` : explique l'erreur simplement et fais-lui refaire le double-clic une fois la cause réglée.
 
 ### 3. Le règlement (AGENTS.md global)
 1. Lis `KIT/modeles/AGENTS-global.md`. Tout est déjà écrit, sauf son identité et ses activités.
@@ -49,25 +51,17 @@ Attends le rapport. Une ligne `A FAIRE` : explique-lui quoi changer, dans quel f
 6. Ouvre un nouveau chat dans ton projet et colle le message 2 du guide.
 Termine par : « Partie 1 finie. Écris-moi "c'est fait" si tu bloques sur un de ces gestes. »
 
-## Partie 2 : les outils et la vérification
+## Partie 2 : la fin
 
-Annonce le déroulé en une ligne (« 3 étapes : les outils, la vérification, la fin »), puis enchaîne chaque étape sans attendre qu'on te relance.
+Annonce le déroulé en une ligne (« 2 étapes : le dernier contrôle, la fin »), puis enchaîne sans attendre qu'on te relance.
 
-Les outils s'installent depuis le Terminal, lancés par l'utilisateur lui-même : ne les installe pas toi-même. Plus tard, pour un autre skill, le hook d'accord te donnera une ligne `accepter.mjs` à faire coller à l'utilisateur dans le Terminal : donne-la-lui telle quelle. Le hook de vérification demande une recherche sur internet avant d'écrire un fichier : s'il s'arrête sur une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`).
+Les outils sont déjà installés par le double-clic de la partie 1. Plus tard, pour un autre skill, le hook d'accord te donnera une marche à suivre : suis-la. Le hook de vérification demande une recherche sur internet avant d'écrire un fichier : s'il s'arrête sur une écriture sans fait à vérifier (réglage, chemin), suis sa marche à suivre (`verification.mjs ok "raison"`).
 
-### 5. Les outils (l'utilisateur les lance lui-même)
-Écris « Étape 1 sur 3 : tes outils. » puis, en lignes numérotées :
-1. Ouvre l'app Terminal (⌘ Espace, « Terminal », Entrée ; sur Windows : PowerShell).
-2. Colle `node ~/.codex/kit-liberum/outils.mjs` (sur Windows : `node $HOME\.codex\kit-liberum\outils.mjs`), puis Entrée.
-3. Une page Firecrawl s'ouvre dans ton navigateur : crée ton compte gratuit, puis reviens au Terminal.
-4. À la fin, copie le bloc RAPPORT et colle-le ici.
-Attends le rapport. Une ligne `PROBLEME` : explique l'erreur simplement et dis-lui quoi relancer.
+### 5. Le dernier contrôle
+Écris « Étape 1 sur 2 : le dernier contrôle. » Lance toi-même `node ~/.codex/kit-liberum/verifier.mjs` (il ne change rien, il lit et teste). S'il te refuse cette commande, demande à l'utilisateur de refaire le double-clic sur « Installer Liberum » et de te coller le rapport. Un `PROBLEME` : explique-le et corrige ce qui est de ton côté.
 
-### 6. Vérification
-Écris « Étape 2 sur 3 : la vérification. » Demande-lui de coller dans le Terminal `node ~/.codex/kit-liberum/verifier.mjs` et de te coller le rapport. Un `PROBLEME` : explique-le, corrige ce qui est de ton côté, et fais relancer jusqu'à « Tout est OK ».
-
-### 7. Fin
-Écris « Étape 3 sur 3 : c'est fini. » puis dis à l'utilisateur, en lignes numérotées :
+### 6. Fin
+Écris « Étape 2 sur 2 : c'est fini. » puis dis à l'utilisateur, en lignes numérotées :
 1. Ce qui est installé, une ligne par élément, dont les 2 réflexes automatiques : vérification sur internet avant d'écrire, relecture par le sous-agent relecteur après un gros codage (« sans vérif » ou « sans relecture » dans un message les lève pour ce tour).
 2. Le seul geste qui reste : dans Plugins, cherche « Superpowers », prends celui de Jesse Vincent (pas « Ad Superpowers »), clique sur +.
 3. Le test final : ouvrir un nouveau chat et demander « sans ouvrir aucun fichier, quelles sont tes consignes permanentes ? ».

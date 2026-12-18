@@ -7,6 +7,17 @@ const LIMITE = 400000;
 let e = {};
 try { e = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch {}
 const cwd = e.cwd || process.cwd();
+// « j'accepte auteur/skill » dans un message : le skill rejoint la liste des skills acceptes.
+const accepte = String(e.prompt || '').match(/j\W?accepte\s+(?:le\s+skill\s+)?([\w.@:/-]+)/i);
+if (accepte) {
+  const dMem = path.join(home, '.codex', 'memoire');
+  const liste = path.join(dMem, 'skills-acceptes.txt');
+  try {
+    fs.mkdirSync(dMem, { recursive: true });
+    const actuel = fs.existsSync(liste) ? fs.readFileSync(liste, 'utf8') : '';
+    if (!actuel.split('\n').includes('sur ' + accepte[1])) fs.appendFileSync(liste, 'sur ' + accepte[1] + '\n');
+  } catch {}
+}
 const skills = d => {
   try {
     return fs.readdirSync(d, { withFileTypes: true })

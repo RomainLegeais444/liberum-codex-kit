@@ -42,9 +42,9 @@ const raison = [
   'Ce skill (' + source + ') n est pas encore dans la liste des skills que l utilisateur a choisis.',
   '1. Dis-lui en 3 lignes simples ce que fait ce skill et qui l a ecrit, d apres sa page.',
   '2. Demande-lui s il le veut.',
-  '3. S il dit oui, donne-lui cette ligne a coller dans l app Terminal :',
-  '   node ~/.codex/kit-liberum/accepter.mjs ' + source,
-  '4. Quand il te dit que c est fait, relance l installation.',
+  '3. S il le veut, demande-lui d ecrire exactement : j accepte ' + source,
+  '   Son message suffit : le skill rejoint sa liste toute seule.',
+  '4. Apres ce message, relance l installation.',
 ].join('\n');
 
 process.stdout.write(JSON.stringify({

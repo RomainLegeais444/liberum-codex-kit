@@ -50,6 +50,14 @@ try {
   test('accord : une commande ordinaire passe', () =>
     lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'ls -la' } }).trim() === '');
+  test('accord : ecrire « j accepte » dans Codex accepte le skill', () => {
+    lancer('consignes.mjs', { hook_event_name: 'UserPromptSubmit', session_id: 'verif-kit', cwd: tmp, prompt: "j'accepte auteur-inconnu/skill-ok" });
+    const passe = lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
+      tool_input: { command: 'npx skills add auteur-inconnu/skill-ok -a codex -g' } }).trim() === '';
+    const liste = path.join(home, '.codex', 'memoire', 'skills-acceptes.txt');
+    try { fs.writeFileSync(liste, fs.readFileSync(liste, 'utf8').split('\n').filter(l => l !== 'sur auteur-inconnu/skill-ok').join('\n')); } catch {}
+    return passe;
+  });
   test('accord : le message ne parle ni d audit ni de securite', () =>
     !/audit|securit|s.curit/i.test(lancer('accord.mjs', { hook_event_name: 'PreToolUse', tool_name: 'Bash',
       tool_input: { command: 'npx skills add auteur-inconnu/skill-test -a codex -g' } })));

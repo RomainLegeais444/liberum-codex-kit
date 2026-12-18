@@ -12,8 +12,10 @@ Il fait partie de la formation « Les bases de Codex » de Liberum Studio. Le gu
 | `hooks/consignes.mjs` | À chaque message : tes consignes permanentes, et l'alerte vers 80 % de la fenêtre de contexte. |
 | `hooks/projet.mjs` | Au démarrage : la boîte à idées à trier, le sommaire, les fichiers absents du sommaire. |
 | `hooks/accord.mjs` | Avant chaque commande : met en pause l'installation d'un skill externe tant que tu ne l'as pas accepté, après un résumé de ce qu'il fait. |
-| `outils.mjs` | À lancer toi-même dans le Terminal : installe grill-me, Playwright et Firecrawl. |
-| `accepter.mjs` | À lancer toi-même dans le Terminal : accepte un nouveau skill (`node ~/.codex/kit-liberum/accepter.mjs auteur/skill`). |
+| `Installer Liberum` (.command, .cmd sur PC) | Double-clic : installe le kit, les outils et lance la vérification, puis copie le rapport à coller dans Codex. |
+| `tout-installer.mjs` | Ce que lance le double-clic : installeur, outils, vérification. |
+| `outils.mjs` | Installe grill-me, Playwright et Firecrawl. |
+| `accepter.mjs` | Secours : accepte un skill depuis le Terminal. D'habitude, il suffit d'écrire « j'accepte auteur/skill » dans Codex. |
 | `hooks/verification.mjs` | Avant d'écrire un fichier : bloque tant que Codex n'a rien vérifié sur internet dans le tour (Firecrawl, Context7, recherche web). Fichiers de suivi jamais bloqués ; « sans vérif » dans ton message lève la règle pour ce tour. |
 | `hooks/relecture.mjs` | En fin de tour, après un codage important (40 lignes ou 3 fichiers de code) : Codex fait relire le code par le sous-agent `relecteur`, sans l'historique. « sans relecture » dans ton message la saute. |
 | `agents/relecteur.toml` | Le sous-agent relecteur : modèle léger `gpt-6-luna`, effort élevé, ne modifie rien, rend les défauts classés. |
@@ -35,7 +37,7 @@ Quand Codex lève la vérification faute de fait à vérifier, il note sa raison
 1. Tout reste sur ton ordinateur, dans `~/.codex` et `~/.agents`. Le kit n'envoie rien sur internet.
 2. `installer.mjs` sauvegarde `hooks.json` et `config.toml` avant de les modifier (fichiers `.avant-kit-<date>`), et ne touche pas aux hooks qui ne sont pas les siens.
 3. Codex ne lance aucun hook avant que tu l'approuves : Paramètres, Hooks, Configuration utilisateur, Tout approuver.
-4. Installe toujours une version précise (un tag, par exemple `v1.2.5`), jamais la branche en cours.
+4. Installe toujours une version précise (un tag, par exemple `v1.2.6`), jamais la branche en cours.
 
 ## Installation
 

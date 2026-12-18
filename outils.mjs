@@ -52,6 +52,7 @@ console.log('Une page va s ouvrir dans ton navigateur : cree ton compte gratuit,
 if (lancer('npx -y firecrawl-cli@latest init --all --browser')) ok('Firecrawl installe');
 else pb('Firecrawl ne s est pas installe : copie le message d erreur au-dessus dans Codex');
 
+fs.writeFileSync(path.join(dMem, 'rapport-outils.txt'), rapport.join('\n') + '\n');
 console.log('\n========== RAPPORT : copie tout ce bloc et colle-le dans Codex ==========');
 for (const l of rapport) console.log(l);
 console.log(rapport.some(l => l.startsWith('PROBLEME')) ? 'Il reste un probleme.' : 'Les 3 outils sont installes.');
