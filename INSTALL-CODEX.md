@@ -28,9 +28,14 @@ L'installeur règle la configuration de Codex : c'est l'utilisateur qui le lance
 Attends le rapport. Une ligne `A FAIRE` : explique-lui quoi changer, dans quel fichier. Une ligne `PROBLEME` : explique l'erreur simplement.
 
 ### 3. Le règlement (AGENTS.md global)
-1. Lis `KIT/modeles/AGENTS-global.md`.
-2. Pose les questions pour remplacer chaque `[crochet]`, une seule à la fois, avec 2 ou 3 choix.
-3. Montre le fichier final. Après l'accord de l'utilisateur, enregistre-le dans `~/.codex/AGENTS.md`. Un fichier existe déjà : fusionne, ne supprime rien sans le dire.
+1. Lis `KIT/modeles/AGENTS-global.md`. Tout est déjà écrit, sauf son identité et ses activités.
+2. Pose seulement 2 questions, une à la fois :
+   1. « Qui es-tu, en une phrase ? »
+   2. « Quelles sont tes activités (tu peux en avoir plusieurs), et que veux-tu faire avec Codex ? »
+3. Remplis les `[crochets]` avec ses réponses. Une activité de plus ou de moins : adapte la ligne.
+4. Montre le fichier complet, exactement tel qu'il sera enregistré, puis demande : « Je l'enregistre tel quel, ou tu veux changer quelque chose ? »
+5. Il demande un changement : fais-le et remontre le fichier entier. Il valide : enregistre-le dans `~/.codex/AGENTS.md`. Un fichier existe déjà : fusionne, ne supprime rien sans le dire.
+6. Dis-lui en une phrase : « Le reste se met à jour tout seul : ton plan, ta mémoire, ton sommaire, et une règle de plus à chaque correction. »
 
 ### 4. Fin de la partie 1
 Dis à l'utilisateur, en 3 lignes numérotées :

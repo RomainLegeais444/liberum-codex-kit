@@ -33,7 +33,7 @@ Quand Codex lève la vérification faute de fait à vérifier, il note sa raison
 1. Tout reste sur ton ordinateur, dans `~/.codex` et `~/.agents`. Le kit n'envoie rien sur internet.
 2. `installer.mjs` sauvegarde `hooks.json` et `config.toml` avant de les modifier (fichiers `.avant-kit-<date>`), et ne touche pas aux hooks qui ne sont pas les siens.
 3. Codex ne lance aucun hook avant que tu l'approuves : Paramètres, Hooks, Configuration utilisateur, Tout approuver.
-4. Installe toujours une version précise (un tag, par exemple `v1.2.2`), jamais la branche en cours.
+4. Installe toujours une version précise (un tag, par exemple `v1.2.3`), jamais la branche en cours.
 
 ## Installation
 
